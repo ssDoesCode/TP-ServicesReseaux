@@ -1,0 +1,15 @@
+include "/etc/bind/tsig-g54.key";
+
+zone "groupe54.lab" {
+    type primary;
+    file "/etc/bind/zones/db.groupe54.lab";
+    allow-transfer { key tsig-g54; };
+    also-notify { 192.168.54.11; };
+};
+
+zone "54.168.192.in-addr.arpa" {
+    type primary;
+    file "/etc/bind/zones/db.192.168.54";
+    allow-transfer { key tsig-g54; };
+    also-notify { 192.168.54.11; };
+};

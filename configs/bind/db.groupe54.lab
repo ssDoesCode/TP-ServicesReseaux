@@ -1,0 +1,26 @@
+$TTL 86400
+@   IN  SOA ns1.groupe54.lab. admin.groupe54.lab. (
+            2026121702  ; Serial (AAAAMMJJnn)
+            3600        ; Refresh
+            900         ; Retry
+            604800      ; Expire
+            86400 )     ; Negative cache TTL
+
+; Serveurs de noms
+@       IN  NS      ns1.groupe54.lab.
+@       IN  NS      ns2.groupe54.lab.
+
+; Messagerie et identification
+@       IN  MX 10   srv-web.groupe54.lab.
+@       IN  TXT     "Infrastructure DNS Groupe 54 - Seynabou Sow - ESP/UCAD"
+
+; Enregistrements A
+ns1     IN  A       192.168.54.10
+ns2     IN  A       192.168.54.11
+dhcp    IN  A       192.168.54.5
+srv-web IN  A       192.168.54.20
+
+; Alias CNAME
+ssh     IN  CNAME   srv-web
+novnc   IN  CNAME   srv-web
+test-sync   IN  A   192.168.54.99
