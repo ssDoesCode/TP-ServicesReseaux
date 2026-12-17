@@ -1,0 +1,8 @@
+#!/bin/bash
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+unset WAYLAND_DISPLAY
+export XDG_SESSION_TYPE=x11
+export DISPLAY=:2
+dbus-launch --exit-with-session startxfce4 &
+wait
